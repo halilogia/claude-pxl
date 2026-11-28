@@ -5,6 +5,12 @@ import { loadSource } from "../src/node/load.ts";
 
 const eq = (a: string, b: string) => assert.equal(a, b);
 
+test("warp moves every plotted pixel; nested maps run inner first", () => {
+  eq(art(PAL + 'sprite("a", { w: 4, h: 2 }, (c) => c.warp((x, y) => [x + 1 - y, y], () => c.rect(0, 0, 2, 2, "r")))', "a"), ".rr.\nrr..");
+  eq(art(PAL + 'sprite("a", { w: 3, h: 1 }, (c) => c.warp((x, y) => [x + 1, y], () => c.warp((x, y) => [x * 2, y], () => c.px(0, 0, "r"))))', "a"), ".r.");
+  eq(art(PAL + 'sprite("a", { w: 3, h: 1 }, (c) => { c.warp((x, y) => [x + 2, y], () => {}); c.px(0, 0, "r") })', "a"), "r..");
+});
+
 test("grid: trimmed rows, short rows padded", () => {
   eq(art(PAL + 'sprite("a", `\n    rr\n    r\n`)', "a"), "rr\nr.");
 });

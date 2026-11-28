@@ -48,6 +48,7 @@ export class Canvas {
   /** Art-file location of the op item currently running (set by the builder). */
   loc?: string;
   private clipPred?: Pred;
+  private warpFn?: (x: number, y: number) => [number, number];
   /** Nesting depth of op calls (internal). */
   _depth = 0;
   private rev?: Map<Color, string>;
@@ -76,6 +77,7 @@ export class Canvas {
     if (c === null) return false;
     x = Math.floor(x);
     y = Math.floor(y);
+    if (this.warpFn) { const p = this.warpFn(x, y); x = Math.floor(p[0]); y = Math.floor(p[1]); }
     if (this.clipPred && !this.clipPred(x, y)) return false;
     if (!this.img.inside(this.ox + x, this.oy + y)) return false;
     this.img.set(this.ox + x, this.oy + y, c);
@@ -135,6 +137,16 @@ export class Canvas {
     const prev = this.clipPred, p = regionPred(region);
     this.clipPred = prev ? (x, y) => prev(x, y) && p(x, y) : p;
     try { fn(); } finally { this.clipPred = prev; }
+  }
+
+  /** Run `fn` with every plotted pixel moved by `map(x, y) -> [x, y]`: lean a torso from the hips,
+   *  shear, bob one part of a figure without redrawing it. Nests (the inner map runs first); clip
+   *  tests the moved pixel; reads (get, is, key) are not moved. */
+  warp(map: (x: number, y: number) => [number, number], fn: () => void): void {
+    if (typeof map !== "function" || typeof fn !== "function") throw new PxError("warp((x, y) => [x, y], () => { ... })");
+    const prev = this.warpFn;
+    this.warpFn = prev ? (x, y) => { const p = map(x, y); return prev(Math.floor(p[0]), Math.floor(p[1])); } : map;
+    try { fn(); } finally { this.warpFn = prev; }
   }
 
   // ---------------------------------------------------------------- shapes

@@ -51,6 +51,8 @@ declare global {
     get(x: number, y: number): number;
     rng(seed?: number): () => number;
     clip(where: PxRegion, fn: () => void): void;
+    /** Move every pixel fn draws by map; nests (inner first), clip tests the moved pixel. */
+    warp(map: (x: number, y: number) => [number, number], fn: () => void): void;
     px(x: number, y: number, c: PxColor): void;
     rect(x: number, y: number, w: number, h: number, c: PxColor): void;
     box(x: number, y: number, w: number, h: number, c: PxColor): void;
