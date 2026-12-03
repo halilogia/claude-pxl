@@ -142,3 +142,12 @@ inside `node_modules`).
 ## License
 
 [MIT](LICENSE)
+
+## Documentation
+- [Architecture](ARCHITECTURE.md)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Knowledge](KNOWLEDGE.md)
+- [Tasks](TASKS.md)
+- [Agents](AGENTS.md)
+- [Design System](DESIGN.md)
