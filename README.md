@@ -1,5 +1,7 @@
 # pxl
 
+> **Attribution:** Based on [crsolver/claude-pxl](https://github.com/crsolver/claude-pxl) (MIT License). Local extensions are isolated in [`src/features/`](src/features/) and documented in [`EXTENSIONS.md`](EXTENSIONS.md) and [`NOTICE`](NOTICE).
+
 **Pixel art as code.** Write a compact `.px.js` file; get PNGs, sprite sheets with JSON, animated
 GIFs, and a live browser viewer that replays the painting step by step as you save.
 

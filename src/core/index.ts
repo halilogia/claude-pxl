@@ -14,3 +14,6 @@ export * from "./glow.ts";
 export * from "./normals.ts";
 export { gridRows, gridSize, rng, hash, bayer, regionPred, globRe, fmtArgs } from "./util.ts";
 export { glyph, textWidth } from "./font.ts";
+
+import { registerWarp } from "../features/warp.ts";
+registerWarp();

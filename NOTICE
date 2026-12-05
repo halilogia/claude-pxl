@@ -1,0 +1,8 @@
+claude-pxl (Local / Extended Edition)
+
+This directory contains a modified distribution of:
+  crsolver/claude-pxl — https://github.com/crsolver/claude-pxl
+  Licensed under the MIT License (Copyright (c) 2026 crsolver).
+
+Local extensions and modifications are isolated under `src/features/` and
+documented in `EXTENSIONS.md`, preserving the original MIT License terms.
